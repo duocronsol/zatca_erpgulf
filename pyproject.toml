@@ -5,6 +5,7 @@ authors = [
 ]
 description = "Implementation of Saudi E-Invoicing Phase-2 on Frappe ERPNext"
 readme = "README.md"
+requires-python = ">=3.14"
 license = {file = "LICENSE"}
 dynamic = ["version"]
 dependencies = [
@@ -19,4 +20,6 @@ build-backend = "flit_core.buildapi"
 [tool.bench.dev-dependencies]
 
 [tool.bench.frappe-dependencies]
-frappe = ">=14.0.0,<17.0.0"
+# 16.50.0 is the first Frappe with the Dock and Sidebar DocTypes this app ships
+frappe = ">=16.50.0,<17.0.0"
+erpnext = ">=16.50.0,<17.0.0"

@@ -5,6 +5,7 @@ app_description = "Implementaiton of Saudi E-Invoicing Phase-2 on Frappe ERPNext
 app_email = "support@ERPGulf.com"
 app_license = "mit"
 app_home = "/desk/zatca-erpgulf"
+required_apps = ["frappe/erpnext"]
 
 from frappe import _
 
@@ -14,7 +15,7 @@ add_to_apps_screen = [
     {
         "name": app_name,
         "logo": "/assets/zatca_erpgulf/images/ERPGulf.png",
-        "title": app_title,
+        "title": "ZATCA ERPGulf",
         "route": "/desk/zatca-erpgulf",
     }
 ]

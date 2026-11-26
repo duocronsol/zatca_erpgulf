@@ -1,0 +1,23 @@
+{
+ "app": "zatca_erpgulf",
+ "creation": "2026-11-26 22:38:04.227493",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "quality-seal-soft",
+   "link_to": "ZATCA ERPGulf",
+   "link_type": "Sidebar",
+   "title": "ZATCA ERPGulf"
+  }
+ ],
+ "modified": "2026-11-26 22:38:04.227493",
+ "modified_by": "Administrator",
+ "name": "zatca_erpgulf",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
