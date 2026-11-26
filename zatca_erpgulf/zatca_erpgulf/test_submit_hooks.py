@@ -35,3 +35,24 @@ class TestSubmitHandlers(UnitTestCase):
         self.assertTrue(hooks.app_home.startswith("/desk/"))
         for entry in hooks.add_to_apps_screen:
             self.assertTrue(entry["route"].startswith("/desk/"))
+
+
+class TestReturnValidationOverride(UnitTestCase):
+    def test_erpnexts_return_validation_is_wrapped_not_replaced(self):
+        from unittest.mock import patch
+
+        from erpnext.controllers import sales_and_purchase_return as spr
+
+        import zatca_erpgulf.overrides.return_validation as override
+
+        # hooks.py imports the override, so every process that loads the hooks has it
+        self.assertIs(spr.validate_returned_items, override.custom_validate_returned_items)
+
+        skipped = type("Doc", (), {"doctype": "Sales Invoice", "is_return": 1, "get": lambda self, key: 1})()
+        with patch.object(override, "_original_validate_returned_items") as original:
+            override.custom_validate_returned_items(skipped)
+            original.assert_not_called()
+
+            other = type("Doc", (), {"doctype": "Sales Invoice", "is_return": 1, "get": lambda self, key: 0})()
+            override.custom_validate_returned_items(other)
+            original.assert_called_once_with(other)
