@@ -47,6 +47,6 @@ def rename_invoice_on_submit(doc, method):
     doc.name = new_name
 
     # Send redirect info to the frontend (do NOT use db_set)
-    frappe.response["redirect_to"] = f"/app/sales-invoice/{new_name}"
+    frappe.response["redirect_to"] = f"/desk/sales-invoice/{new_name}"
     # frappe.msgprint(f"Invoice renamed to <a href='/app/sales-invoice/{new_name}' target='_blank'>{new_name}</a>")
 

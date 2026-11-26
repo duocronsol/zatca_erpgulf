@@ -234,7 +234,7 @@ class ZatcaDashboard {
 
     create_card(title, count) {
         return `
-	    <a href="/app/query-report/Zatca Status Report?&status=${title}" style="color: ">
+	    <a href="/desk/query-report/Zatca Status Report?&status=${title}" style="color: ">
         <div class="number-card" style="flex: 1 1 22%; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); min-width: 100px;">
             <h4 style="font-weight: bold; color: #495057;">
                ${title}
@@ -300,7 +300,7 @@ class ZatcaDashboard {
         data.forEach((invoice) => {
             var row = document.createElement('tr');
             row.innerHTML = `
-                <td><a href="/app/sales-invoice/${invoice.name}">${invoice.name}</a></td>
+                <td><a href="/desk/sales-invoice/${invoice.name}">${invoice.name}</a></td>
                 <td style="text-align: left;">${invoice.customer_name}</td>
                 <td  style="text-align: center;">${invoice.posting_date}</td>
                  <td style="text-align: right;">${invoice.grand_total.toFixed(2)}</td> <!-- Two decimal and right-aligned -->

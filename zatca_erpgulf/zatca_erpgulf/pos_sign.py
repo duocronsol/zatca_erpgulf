@@ -1356,7 +1356,6 @@ def zatca_background_on_submit(doc: "dict | str", _method:  str | None = None, b
                 pos_invoice_doc.custom_zatca_status = "Intra-company transfer"
                 pos_invoice_doc.custom_zatca_full_response = "Intra-company transfer"
                 pos_invoice_doc.save(ignore_permissions=True)
-                frappe.db.commit()
                 return
 
         if not customer_doc.custom_buyer_id_type and customer_doc.custom_buyer_id:
@@ -1667,6 +1666,9 @@ def zatca_background_on_submit(doc: "dict | str", _method:  str | None = None, b
                         queue="default",
                         # at_front = True,
                         # now = True
+                        # a hook handler cannot commit in v16: start the job once the submit is committed,
+                        # and not at all if the submit is rolled back
+                        enqueue_after_commit=True,
                     )
                  
 

@@ -4,7 +4,7 @@ app_publisher = "ERPGulf"
 app_description = "Implementaiton of Saudi E-Invoicing Phase-2 on Frappe ERPNext"
 app_email = "support@ERPGulf.com"
 app_license = "mit"
-app_home = "/app/zatca-erpgulf"
+app_home = "/desk/zatca-erpgulf"
 
 from frappe import _
 
@@ -15,7 +15,7 @@ add_to_apps_screen = [
         "name": app_name,
         "logo": "/assets/zatca_erpgulf/images/ERPGulf.png",
         "title": app_title,
-        "route": "/app/zatca-erpgulf",  # <-- add leading /app/
+        "route": "/desk/zatca-erpgulf",
     }
 ]
 

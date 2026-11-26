@@ -1665,7 +1665,6 @@ def zatca_background_on_submit(doc: "str|dict", _method: str = None, bypass_back
                 sales_invoice_doc.custom_zatca_status = "Intra-company transfer"
                 sales_invoice_doc.custom_zatca_full_response = "Intra-company transfer"
                 sales_invoice_doc.save(ignore_permissions=True)
-                frappe.db.commit()
                 return
 
         
@@ -2081,7 +2080,10 @@ def zatca_background_on_submit(doc: "str|dict", _method: str = None, bypass_back
                         any_item_has_tax_template=any_item_has_tax_template,
                         company_abbr=company_abbr,
                         source_doc=source_doc,
-                        queue="default"
+                        queue="default",
+                        # a hook handler cannot commit in v16: start the job once the submit is committed,
+                        # and not at all if the submit is rolled back
+                        enqueue_after_commit=True,
                     )
 
                     # zatca_call(
