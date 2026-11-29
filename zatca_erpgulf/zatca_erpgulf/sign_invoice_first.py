@@ -1147,6 +1147,8 @@ def generate_tlv_xml(final_xml_string,company_abbr,source_doc):
                 "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
             ),
             (3, None),
+            # Tag 4 is the invoice total with VAT. ERPGulf (95306f2) reads PayableAmount instead, which is the
+            # total less any prepaid amount; kept on TaxInclusiveAmount until checked against ZATCA's specification.
             (4, "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"),
             (5, "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount"),
             (

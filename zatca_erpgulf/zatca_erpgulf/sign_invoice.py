@@ -1529,7 +1529,9 @@ def zatca_background(invoice_number: str, source_doc:str|dict=None, bypass_backg
         if sales_invoice_doc.custom_zatca_status in ["REPORTED", "CLEARED"]:
             frappe.throw(_("Already submitted to Zakat and Tax Authority"))
 
-        if settings.custom_zatca_invoice_enabled != 1:
+        # Saudi or not: the country of the company that issues the invoice (the child, for a branch).
+        # Enabled or not: the effective company (the parent, for a branch).
+        if settings.custom_zatca_invoice_enabled != 1 or frappe.db.get_value("Company", sales_invoice_doc.company, "country") != "Saudi Arabia":
             frappe.throw(
                 _(
                     "ZATCA Invoice is not enabled in Company Settings,"
@@ -1642,7 +1644,9 @@ def zatca_background_on_submit(doc: "str|dict", _method: str = None, bypass_back
             company_abbr = company_doc.abbr
 
         customer_doc = frappe.get_doc("Customer", sales_invoice_doc.customer)
-        if company_doc.custom_zatca_invoice_enabled != 1:
+        # Saudi or not: the country of the company that issues the invoice (the child, for a branch).
+        # Enabled or not: the effective company (the parent, for a branch).
+        if company_doc.custom_zatca_invoice_enabled != 1 or frappe.db.get_value("Company", sales_invoice_doc.company, "country") != "Saudi Arabia":
             # frappe.msgprint("Zatca Invoice is not enabled. Submitting the document.")
             return  # Exit the function without further checks
         if sales_invoice_doc.custom_zatca_pmm == 1:
