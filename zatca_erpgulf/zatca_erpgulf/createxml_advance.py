@@ -347,8 +347,7 @@ def create_public_key(company_abbr, source_doc):
             format=serialization.PublicFormat.SubjectPublicKeyInfo,
         ).decode()
 
-        company_doc.custom_public_key = public_key_pem
-        company_doc.save(ignore_permissions=True)
+        company_doc.db_set("custom_public_key", public_key_pem)
         frappe.db.commit()
 
     except (ValueError, KeyError, TypeError, frappe.ValidationError) as e:

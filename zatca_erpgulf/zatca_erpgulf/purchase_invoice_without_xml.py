@@ -427,8 +427,7 @@ def reporting_api_purchase_withoutxml(
                             frappe.msgprint(msg)
 
                         # Update PIH data without JSON formatting
-                        zatca_settings.custom_pih = encoded_hash
-                        zatca_settings.save(ignore_permissions=True)
+                        zatca_settings.db_set("custom_pih", encoded_hash)
 
                     invoice_doc = frappe.get_doc(PURCHASE_INVOICE, invoice_number)
                     invoice_doc.db_set(

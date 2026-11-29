@@ -267,8 +267,7 @@ def clearance_api(
                     frappe.msgprint(msg)
 
                     # Update PIH data without JSON formatting
-                zatca_settings.custom_pih = encoded_hash
-                zatca_settings.save(ignore_permissions=True)
+                zatca_settings.db_set("custom_pih", encoded_hash)
 
             else:
                 settings = frappe.get_doc("Company", company_name)
@@ -277,8 +276,7 @@ def clearance_api(
                     frappe.msgprint(msg)
 
                     # Update PIH data without JSON formatting
-                company_doc.custom_pih = encoded_hash
-                company_doc.save(ignore_permissions=True)
+                company_doc.db_set("custom_pih", encoded_hash)
 
             invoice_doc = frappe.get_doc("Purchase Invoice", invoice_number)
             invoice_doc.db_set(
@@ -591,8 +589,7 @@ def reporting_api(
                             frappe.msgprint(msg)
 
                         # Update PIH data without JSON formatting
-                        zatca_settings.custom_pih = encoded_hash
-                        zatca_settings.save(ignore_permissions=True)
+                        zatca_settings.db_set("custom_pih", encoded_hash)
 
                     else:
                         settings = frappe.get_doc("Company", company_name)
@@ -601,8 +598,7 @@ def reporting_api(
                             frappe.msgprint(msg)
 
                         # Update PIH data without JSON formatting
-                        company_doc.custom_pih = encoded_hash
-                        company_doc.save(ignore_permissions=True)
+                        company_doc.db_set("custom_pih", encoded_hash)
 
                     invoice_doc = frappe.get_doc("Purchase Invoice", invoice_number)
                     invoice_doc.db_set(
