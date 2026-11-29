@@ -505,9 +505,8 @@ def create_public_key(company_abbr, source_doc):
                         )
                     )
 
-                zatca_settings.custom_public_key = public_key_pem
+                zatca_settings.db_set("custom_public_key", public_key_pem)
 
-                zatca_settings.save(ignore_permissions=True)
 
             else:
                 if not hasattr(company_doc, "custom_public_key"):
@@ -515,17 +514,15 @@ def create_public_key(company_abbr, source_doc):
                         _("Field `custom_public_key` not found in Company Doctype.")
                     )
 
-                company_doc.custom_public_key = public_key_pem
+                company_doc.db_set("custom_public_key", public_key_pem)
                 print("company name:---->", company_doc.name)
-                company_doc.save(ignore_permissions=True)
         elif source_doc.doctype == "Company":
             if not hasattr(company_doc, "custom_public_key"):
                 frappe.throw(
                     _("Field `custom_public_key` not found in Company Doctype.")
                 )
 
-            company_doc.custom_public_key = public_key_pem
-            company_doc.save(ignore_permissions=True)
+            company_doc.db_set("custom_public_key", public_key_pem)
 
         # Ensure data is committed to the database
         frappe.db.commit()

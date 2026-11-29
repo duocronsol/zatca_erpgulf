@@ -317,20 +317,17 @@ def reporting_api_xml_sales_invoice(
                     if zatca_settings.custom__use_company_certificate__keys != 1:
                         if zatca_settings.custom_send_pos_invoices_to_zatca_on_background:
                             frappe.msgprint(msg)
-                        zatca_settings.custom_pih = encoded_hash
-                        zatca_settings.save(ignore_permissions=True)
+                        zatca_settings.db_set("custom_pih", encoded_hash)
                     else:
                         linked_doc = frappe.get_doc("Company", zatca_settings.custom_linked_doctype)
                         if linked_doc.custom_send_einvoice_background:
                             frappe.msgprint(msg)
-                        linked_doc.custom_pih = encoded_hash
-                        linked_doc.save(ignore_permissions=True)
+                        linked_doc.db_set("custom_pih", encoded_hash)
                 else:
                     company_doc = frappe.get_doc("Company", sales_invoice_doc.company)
                     if company_doc.custom_send_einvoice_background:
                         frappe.msgprint(msg)
-                    company_doc.custom_pih = encoded_hash
-                    company_doc.save(ignore_permissions=True)
+                    company_doc.db_set("custom_pih", encoded_hash)
 
                 invoice_doc = frappe.get_doc("Sales Invoice", invoice_number)
                 invoice_doc.custom_zatca_full_response = msg
@@ -398,20 +395,17 @@ def reporting_api_xml_sales_invoice(
                             frappe.msgprint(msg)
 
                         # Update PIH data without JSON formatting
-                        zatca_settings.custom_pih = encoded_hash
-                        zatca_settings.save(ignore_permissions=True)
+                        zatca_settings.db_set("custom_pih", encoded_hash)
                     else:
                         linked_doc = frappe.get_doc("Company", zatca_settings.custom_linked_doctype)
                         if linked_doc.custom_send_einvoice_background:
                             frappe.msgprint(msg)
-                        linked_doc.custom_pih = encoded_hash
-                        linked_doc.save(ignore_permissions=True)
+                        linked_doc.db_set("custom_pih", encoded_hash)
                 else:
                     company_doc = frappe.get_doc("Company", sales_invoice_doc.company)
                     if company_doc.custom_send_einvoice_background:
                         frappe.msgprint(msg)
-                    company_doc.custom_pih = encoded_hash
-                    company_doc.save(ignore_permissions=True)
+                    company_doc.db_set("custom_pih", encoded_hash)
 
 
                 invoice_doc = frappe.get_doc("Sales Invoice", invoice_number)

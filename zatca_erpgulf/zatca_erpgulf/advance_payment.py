@@ -1031,8 +1031,7 @@ def clearance_api(
                 frappe.msgprint(msg)
 
                 # Update PIH data without JSON formatting
-            company_doc.custom_pih = encoded_hash
-            company_doc.save(ignore_permissions=True)
+            company_doc.db_set("custom_pih", encoded_hash)
 
             invoice_doc = frappe.get_doc("Advance Sales Invoice", invoice_number)
             invoice_doc.db_set(
