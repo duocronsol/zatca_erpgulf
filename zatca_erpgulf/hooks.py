@@ -55,7 +55,8 @@ doc_events = {
 jinja = {
     "methods": [
         "zatca_erpgulf.zatca_erpgulf.utils.arabic_money_in_words",
-        "zatca_erpgulf.zatca_erpgulf.utils.arabic_number"
+        "zatca_erpgulf.zatca_erpgulf.utils.arabic_number",
+        "zatca_erpgulf.zatca_erpgulf.print_utils.saudi_riyal_font_face",
     ]
 }
 
@@ -69,7 +70,7 @@ doctype_js = {
     ],
     "Company": "public/js/company.js",
     "POS Invoice": ["public/js/our_pos_invoice.js", "public/js/badge_pos.js"],
-    "Purchase Invoice":"public/js/our_purchase_invoice.js"
+    "Purchase Invoice": ["public/js/our_purchase_invoice.js", "public/js/purchase_invoice.js"],
 }
 
 doctype_list_js = {
@@ -85,6 +86,7 @@ web_include_css = ["/assets/zatca_erpgulf/css/saudi_riyal.css"]
 app_include_js = [
     "/assets/zatca_erpgulf/js/tooltip.js",
     "/assets/zatca_erpgulf/js/sales_item.js",
+    "/assets/zatca_erpgulf/js/erpgulf_credits.js",
 ]
 
 fixtures = [

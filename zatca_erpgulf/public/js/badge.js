@@ -164,7 +164,7 @@ frappe.ui.form.on('Sales Invoice', {
                 // Check if the response starts with "Error"
                 if (responseText.trim().toUpperCase().startsWith("ERROR") || responseText.trim().toUpperCase().startsWith("FAILED")) {
                     console.log("Error detected in ZATCA response. Displaying Failed badge.");
-                    let badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                    let badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                     frm.set_df_property('custom_zatca_status_notification', 'options', badgeHtml);
                     frm.refresh_field('custom_zatca_status_notification');
                     return;
@@ -186,26 +186,26 @@ frappe.ui.form.on('Sales Invoice', {
 
                     if (duplicateErrorExists && errors.length === 0) {
                         console.log('Duplicate Invoice detected. Showing Duplicate badge.');
-                        badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-duplicated.png" alt="Duplicate" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                        badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-duplicated.png" alt="Duplicate" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                     } else if (status === 'PASS' || (status === 'FAILED' && errors.length === 0)) {
                         if (reportingStatus === 'CLEARED') {
                             console.log('PASS - Cleared');
-                            badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                            badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                         } else if (reportingStatus === 'REPORTED') {
                             console.log('PASS - Reported');
-                            badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                            badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                         }
                     } else if (status === 'WARNING') {
                         if (reportingStatus === 'CLEARED') {
                             console.log('WARNING - Cleared with Warning');
-                            badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared-warning.png" alt="Cleared with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                            badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared-warning.png" alt="Cleared with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                         } else if (reportingStatus === 'REPORTED') {
                             console.log('WARNING - Reported with Warning');
-                            badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported-warning.png" alt="Reported with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                            badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported-warning.png" alt="Reported with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                         }
                     } else if (status === 'FAILED' && errors.length > 0) {
                         console.log('FAILED (real errors)');
-                        badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                        badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                     }
                 }
 
@@ -214,12 +214,12 @@ frappe.ui.form.on('Sales Invoice', {
                     let hasWarnings = responseText.toLowerCase().includes('warning');
                     if (reportingStatus === 'CLEARED') {
                         badgeHtml = hasWarnings
-                            ? '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared-warning.png" alt="Cleared with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>'
-                            : '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                            ? '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared-warning.png" alt="Cleared with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>'
+                            : '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                     } else if (reportingStatus === 'REPORTED') {
                         badgeHtml = hasWarnings
-                            ? '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported-warning.png" alt="Reported with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>'
-                            : '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>';
+                            ? '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported-warning.png" alt="Reported with Warning" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>'
+                            : '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>';
                     }
                 }
 
@@ -234,9 +234,9 @@ frappe.ui.form.on('Sales Invoice', {
                 console.error('Error parsing custom_zatca_full_response:', error);
                 // Graceful fallback to reportingStatus
                 if (reportingStatus === 'CLEARED') {
-                    frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>');
+                    frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>');
                 } else if (reportingStatus === 'REPORTED') {
-                    frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>');
+                    frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>');
                 } else {
                     frm.set_df_property('custom_zatca_status_notification', 'options', '');
                 }
@@ -245,9 +245,9 @@ frappe.ui.form.on('Sales Invoice', {
             console.log('No custom_zatca_full_response found.');
             // Even if full_response is not yet set, check reportingStatus
             if (reportingStatus === 'CLEARED') {
-                frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>');
+                frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>');
             } else if (reportingStatus === 'REPORTED') {
-                frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px; margin-left: 215px;"></div>');
+                frm.set_df_property('custom_zatca_status_notification', 'options', '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="100" style="margin-top: -5px;"></div>');
             } else {
                 frm.set_df_property('custom_zatca_status_notification', 'options', ' ');
             }
@@ -281,7 +281,7 @@ frappe.ui.form.on('Sales Invoice', {
 //         // ✅ Check if the response starts with "Error"
 //                 if (ztcaresponse.trim().toUpperCase().startsWith("ERROR")) {
 //                     console.log("Error detected in ZATCA response. Displaying Failed badge.");
-//                     let badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="36" style="margin-top: -5px; margin-left: 215px;"></div>';
+//                     let badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="36" style="margin-top: -5px;"></div>';
 //                     frm.set_df_property('custom_zatca_status_notification', 'options', badgeHtml);
 //                     frm.refresh_field('custom_zatca_status_notification');
 //                     return; // Exit since it's an error
@@ -306,11 +306,11 @@ frappe.ui.form.on('Sales Invoice', {
 //                 if (status === 'PASS') {
 //                     if (reportingStatus === 'CLEARED') {
 //                         console.log('PASS - Cleared');
-//                         badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="36" style="margin-top: -5px; margin-left: 215px;"></div>';
+//                         badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared.png" alt="Cleared" class="zatca-badge" width="110" height="36" style="margin-top: -5px;"></div>';
 
 //                     } else if (reportingStatus === 'REPORTED') {
 //                         console.log('PASS - Reported');
-//                         badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="36" style="margin-top: -5px; margin-left: 215px;"></div>';
+//                         badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported.png" alt="Reported" class="zatca-badge" width="110" height="36" style="margin-top: -5px;"></div>';
 //                     }
 //                 }
 
@@ -318,17 +318,17 @@ frappe.ui.form.on('Sales Invoice', {
 //                 else if (status === 'WARNING') {
 //                     if (reportingStatus === 'CLEARED') {
 //                         console.log('WARNING - Cleared with Warning');
-//                         badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared-warning.png" alt="Cleared with Warning" class="zatca-badge" width="110" height="36" style="margin-top: -5px; margin-left: 215px;"></div>';
+//                         badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-cleared-warning.png" alt="Cleared with Warning" class="zatca-badge" width="110" height="36" style="margin-top: -5px;"></div>';
 //                     } else if (reportingStatus === 'REPORTED') {
 //                         console.log('WARNING - Reported with Warning');
-//                         badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported-warning.png" alt="Reported with Warning" class="zatca-badge" width="110" height="36" style="margin-top: -5px; margin-left: 215px;"></div>';
+//                         badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-reported-warning.png" alt="Reported with Warning" class="zatca-badge" width="110" height="36" style="margin-top: -5px;"></div>';
 //                     }
 //                 }
 
 //                 // 🔴 FAILED Condition
 //                 else {
 //                     console.log('FAILED');
-//                     badgeHtml = '<div class="zatca-badge-container"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="36" style="margin-top: -5px; margin-left: 215px;"></div>';
+//                     badgeHtml = '<div class="zatca-badge-container" style="display: flex; justify-content: flex-end;"><img src="/assets/zatca_erpgulf/js/badges/zatca-failed.png" alt="Failed" class="zatca-badge" width="110" height="36" style="margin-top: -5px;"></div>';
 //                 }
 
 //                 // Set Badge or Clear if None

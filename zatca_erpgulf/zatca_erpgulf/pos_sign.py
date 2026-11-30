@@ -1202,7 +1202,9 @@ def zatca_background_(invoice_number:str, source_doc:str=None, bypass_background
         if pos_invoice_doc.custom_zatca_status in ["REPORTED", "CLEARED"]:
             frappe.throw(_("Already submitted to Zakat and Tax Authority"))
 
-        if settings.custom_zatca_invoice_enabled != 1:
+        # Saudi or not: the country of the company that issues the invoice (the child, for a branch).
+        # Enabled or not: the effective company (the parent, for a branch).
+        if settings.custom_zatca_invoice_enabled != 1 or frappe.db.get_value("Company", pos_invoice_doc.company, "country") != "Saudi Arabia":
             frappe.throw(
                 _(
                     "ZATCA Invoice is not enabled in Company Settings, "
@@ -1339,7 +1341,9 @@ def zatca_background_on_submit(doc: "dict | str", _method:  str | None = None, b
             company_doc = frappe.get_doc("Company", company_doc.parent_company)
             company_abbr = company_doc.abbr
 
-        if company_doc.custom_zatca_invoice_enabled != 1:
+        # Saudi or not: the country of the company that issues the invoice (the child, for a branch).
+        # Enabled or not: the effective company (the parent, for a branch).
+        if company_doc.custom_zatca_invoice_enabled != 1 or frappe.db.get_value("Company", pos_invoice_doc.company, "country") != "Saudi Arabia":
             return 
         
         if company_doc.tax_id and customer_doc.tax_id:
@@ -1548,7 +1552,9 @@ def zatca_background_on_submit(doc: "dict | str", _method:  str | None = None, b
             )
         # Check if Zatca Invoice is enabled in the Company document
 
-        if company_doc.custom_zatca_invoice_enabled != 1:
+        # Saudi or not: the country of the company that issues the invoice (the child, for a branch).
+        # Enabled or not: the effective company (the parent, for a branch).
+        if company_doc.custom_zatca_invoice_enabled != 1 or frappe.db.get_value("Company", pos_invoice_doc.company, "country") != "Saudi Arabia":
             frappe.throw(
                 _(
                     "ZATCA Invoice is not enabled in the Company settings,"
